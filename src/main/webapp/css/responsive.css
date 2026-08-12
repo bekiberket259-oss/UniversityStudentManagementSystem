@@ -1,0 +1,357 @@
+/* ==========================================================================
+   DMU Student Portal – Responsive Enhancements
+   ==========================================================================
+   Works together with Bootstrap 5.3 and custom.css.
+   All missing variables (--shadow-lg, --border-radius-sm, --surface, etc.)
+   must be defined in custom.css:root – see notes at the bottom.
+*/
+
+/* ---------- Global touch improvements ---------- */
+@media (max-width: 768px) {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  input[type="checkbox"],
+  input[type="radio"] {
+    touch-action: manipulation;   /* prevents accidental zoom / double‑tap delay */
+  }
+
+  .btn,
+  .nav-link,
+  .dropdown-item,
+  .form-check-input,
+  .form-check-label {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* ---------- Sidebar – off‑canvas on mobile, fixed on desktop ---------- */
+.sidebar {
+  will-change: transform;
+  transform: translate3d(-100%, 0, 0);
+  transition: transform 0.3s ease, visibility 0.3s ease;
+  visibility: hidden;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1030;               /* below navbar (1030) and modal (1055) */
+  width: 280px;
+  height: 100vh;
+  overflow-y: auto;
+  padding-top: 1rem;
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-top: env(safe-area-inset-top);
+  box-shadow: var(--shadow-lg, 0 8px 24px rgba(0,0,0,0.12));
+  background-color: var(--surface, #fff);
+}
+
+.sidebar.show {
+  transform: translate3d(0, 0, 0);
+  visibility: visible;
+}
+
+/* Backdrop overlay (added by mobile.js) */
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 1025;               /* between sidebar and page content */
+}
+
+.sidebar.show + .sidebar-backdrop {
+  display: block;
+}
+
+/* Prevent background scrolling while sidebar is open */
+body.sidebar-open {
+  overflow: hidden;
+}
+
+/* Desktop: sticky sidebar, no transforms */
+@media (min-width: 992px) {
+  .sidebar {
+    position: sticky;
+    top: 0;
+    left: auto;
+    transform: none !important;
+    visibility: visible !important;
+    width: 280px;
+    box-shadow: none;
+    border-right: 1px solid rgba(var(--dmu-blue-rgb, 0,51,102), 0.1);
+  }
+
+  .main-content {
+    margin-left: 280px;
+  }
+
+  .sidebar-backdrop {
+    display: none !important;
+  }
+}
+
+/* ---------- Dashboard Cards ---------- */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 576px) and (max-width: 991.98px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+/* Card adjustments for tiny screens */
+@media (max-width: 576px) {
+  .card-stat .card-body {
+    padding: 1rem;
+  }
+
+  .card-stat .stat-value {
+    font-size: 1.75rem;
+  }
+
+  .card-stat .stat-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
+}
+
+/* ---------- Tables – enhanced mobile scrolling ---------- */
+.table-responsive {
+  position: relative;           /* needed for ::before / ::after shadows */
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 768px) {
+  .table-responsive::before,
+  .table-responsive::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 20px;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .table-responsive::before {
+    left: 0;
+    background: linear-gradient(to right, var(--surface, #fff) 20%, transparent);
+  }
+
+  .table-responsive::after {
+    right: 0;
+    background: linear-gradient(to left, var(--surface, #fff) 20%, transparent);
+  }
+}
+
+/* ---------- Forms – full width on small screens ---------- */
+@media (max-width: 576px) {
+  .form-floating > .form-control,
+  .form-floating > .form-select {
+    font-size: 0.9rem;
+  }
+
+  .row > [class*="col-"] {
+    margin-bottom: 1rem;
+  }
+}
+
+/* ---------- Navbar ---------- */
+@media (max-width: 991.98px) {
+  .navbar-dmu .navbar-nav {
+    padding: 1rem 0;
+  }
+
+  .navbar-dmu .nav-link {
+    padding: 0.75rem 1rem;
+    border-radius: var(--border-radius-sm, 0.5rem);
+  }
+}
+
+/* ---------- Modals – full screen on phones ---------- */
+@media (max-width: 576px) {
+  .modal-dialog {
+    margin: 0.5rem;
+    max-width: none;
+  }
+
+  .modal-content {
+    border-radius: var(--border-radius, 1rem);
+  }
+}
+
+/* ---------- Login card ---------- */
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+}
+
+@media (max-width: 576px) {
+  .login-card {
+    margin: 10px;
+  }
+}
+
+/* ---------- Error card ---------- */
+@media (max-width: 576px) {
+  .error-card {
+    margin: 10px;
+  }
+}
+
+/* ---------- Charts – mobile height ---------- */
+.chart-container {
+  position: relative;
+  height: 300px;
+}
+
+@media (max-width: 576px) {
+  .chart-container {
+    height: 220px;
+  }
+}
+
+/* ---------- Loading overlay (mobile AJAX) ---------- */
+.mobile-loading {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.7);
+  z-index: 2000;
+}
+
+/* ---------- Dark mode sidebar (mobile & desktop) ---------- */
+[data-bs-theme="dark"] .sidebar {
+  background: #1e1e1e;
+  border-color: #2c2c2c;
+}
+
+[data-bs-theme="dark"] .sidebar .nav-link {
+  color: #ccc;
+}
+
+[data-bs-theme="dark"] .sidebar .nav-link:hover,
+[data-bs-theme="dark"] .sidebar .nav-link.active {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+/* ---------- Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .sidebar {
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Container padding for tiny phones ---------- */
+@media (max-width: 360px) {
+  .container,
+  .container-fluid {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+}
+
+/* ---------- Print adjustments ---------- */
+@page {
+  size: A4;
+  margin: 1cm;
+}
+
+@media print {
+  .sidebar,
+  .navbar,
+  .btn,
+  .no-print,
+  .sidebar-backdrop {
+    display: none !important;
+  }
+
+  .main-content {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+
+  body {
+    font-size: 12pt;
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  /* Student ID card placeholder */
+  .student-id-card {
+    width: 85mm;
+    height: 54mm;
+    border: 1px solid #000;
+    padding: 2mm;
+  }
+}
+
+/* ---------- Focus for mobile keyboard users ---------- */
+@media (max-width: 768px) {
+  :focus-visible {
+    outline: 3px solid var(--dmu-gold, #C8963E);
+    outline-offset: 3px;
+  }
+}
+
+/* ---------- Hover only on devices that support true hover ---------- */
+@media (hover: hover) {
+  .nav-link:hover {
+    /* Add hover styles here if needed */
+  }
+}
+
+/* ---------- PWA / safe‑area support ---------- */
+body {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ---------- Tablet optimization ---------- */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .chart-container {
+    height: 260px;
+  }
+}
+
+/* ==========================================================================
+   Notes:
+   - Ensure custom.css contains the CSS custom properties used here,
+     especially --shadow-lg, --border-radius-sm, --surface, --dmu-blue-rgb.
+   - The .sidebar-open class is toggled by mobile.js (via DMU.Mobile).
+   - The .sidebar-backdrop element must be added by mobile.js.
+   ========================================================================== */

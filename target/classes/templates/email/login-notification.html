@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Notification</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .container { max-width: 600px; margin: auto; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        .header { background-color: #cc6600; color: white; padding: 10px; text-align: center; border-radius: 8px 8px 0 0; }
+        .content { padding: 20px; }
+        .footer { font-size: 12px; color: #777; text-align: center; margin-top: 20px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h2>Account Login Notification</h2>
+    </div>
+    <div class="content">
+        <p>Hello <span th:text="${user.fullName}">User</span>,</p>
+        <p>Your university account was accessed on <strong th:text="${loginTime}">01-Aug-2026 at 10:30 AM</strong>.</p>
+        <p>Details:</p>
+        <ul>
+            <li>IP Address: <span th:text="${ipAddress}">0.0.0.0</span></li>
+            <li>Device: <span th:text="${device}">Unknown</span></li>
+            <li>Browser: <span th:text="${browser}">Unknown</span></li>
+        </ul>
+        <p>If this was not you, please contact the IT helpdesk immediately.</p>
+    </div>
+    <div class="footer">
+        &copy; 2026 University Registrar Office. All rights reserved.
+    </div>
+</div>
+</body>
+</html>

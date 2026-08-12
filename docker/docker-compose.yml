@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: unimanage-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: university_management
+      POSTGRES_USER: uniuser
+      POSTGRES_PASSWORD: unipass
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/01-init.sql   # optional: auto‑run schema
+    ports:
+      - "5432:5432"              # remove in production if not needed externally
+
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: unimanage-app
+    restart: unless-stopped
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: university_management
+      DB_USER: uniuser
+      DB_PASSWORD: unipass
+    volumes:
+      - uploads:/app/uploads
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+
+volumes:
+  pgdata:
+  uploads:
